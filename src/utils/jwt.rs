@@ -26,7 +26,7 @@ pub fn create_token() -> Result<String, AppErr> {
         .map_err(|err| AppErr::InternalServerError(err.to_string()))
 }
 
-pub fn is_token_valid(token: &str) -> Result<bool, AppErr> {
+pub fn is_valid(token: &str) -> Result<bool, AppErr> {
     let secret = dotenv!("JWT");
     let key = DecodingKey::from_secret(secret.as_bytes())
         .map_err(|err| AppErr::InternalServerError(err.to_string()))?;

@@ -9,6 +9,7 @@ pub struct Model {
     #[sea_orm(primary_key)]
     pub id: i32,
     pub full_name: String,
+    pub token: Option<String>,
     #[sea_orm(unique)]
     pub phone: Option<String>,
     #[sea_orm(unique)]
